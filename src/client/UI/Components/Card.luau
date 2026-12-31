@@ -226,7 +226,8 @@ function Card.new(props: Types.CardProps, onSelect: (name: string) -> ()): Types
 		seal.Visible = current.Tag ~= nil
 		seal.Size = UDim2.fromOffset(round, round)
 		local half = round / 2
-		seal.Position = UDim2.new(1, space.S - half, 1, -to - space.S)
+		-- Whole over the foot: it hides no price.
+		seal.Position = UDim2.new(1, space.S - half, 1, -to - half)
 		Primitives.Say(sealText, current.Tag or "")
 		Primitives.Size(sealText, Theme.Text[if hero then "Key" else "Small" :: Types.TextRole])
 
