@@ -310,6 +310,31 @@ for name, wide in { ["Magic Wand"] = 215, ["Golden Crown"] = 260, ["Speed Boots"
 	end
 end
 
+-- The discount stands between the name and the prices, over neither.
+for _, hero in { true, false } do
+	local height = if hero then 300 else 200
+	local card = UI.Card.new({
+		Name = "Item",
+		Title = "Item",
+		Price = "18",
+		Was = "25",
+		Tag = "-30%",
+		Hero = hero,
+		Width = 240,
+		Height = height,
+	}, function() end)
+	local seal = card.Instance:FindFirstChild("Tag", true)
+	local title = card.Instance:FindFirstChild("Title", true)
+	local line = card.Instance:FindFirstChild("Line", true)
+	local middle, half = height + seal.Position.Y.Offset, seal.Size.Y.Offset / 2
+	assert(
+		middle + half <= height + line.Position.Y.Offset - line.Size.Y.Offset,
+		"the discount hides the price"
+	)
+	assert(middle - half >= title.Position.Y.Offset + title.Size.Y.Offset, "the discount hides the name")
+	card:Destroy()
+end
+
 local closed, acted = false, nil
 local shell = UI.Shell.new({
 	Name = "Shop",
